@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crescent kept inside the viewBox with ~1.5 padding: outer arc bulges to x=1.5, inner cut to x=18.5. -->
+    <path d="M9.5 4 A8 8 0 1 0 9.5 20 L11.5 19 A7 7 0 1 1 11.5 5 Z" fill="#C9A227" stroke="#1E1A16" stroke-width="1.4"/>
+    <ellipse cx="14.5" cy="12" rx="4.6" ry="3.4" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.4"/>
+    <circle cx="14.5" cy="12" r="2" fill="#6B4E8A" stroke="#1E1A16" stroke-width="1"/>
+    <circle cx="14.5" cy="12" r="0.9" fill="#1E1A16"/>
+    <path d="M10.6 10.4 L13 10.8 M18.4 10.4 L16 10.8" fill="none" stroke="#1E1A16" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 142 H186" stroke="#1E1A16" stroke-width="2.5"/>
+    <!-- Sitting body behind the book. -->
+    <ellipse cx="100" cy="118" rx="34" ry="22" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M72 132 L58 142 M128 132 L142 142" stroke="#1E1A16" stroke-width="5"/>
+    <!-- Ears behind the head. -->
+    <path d="M74 52 L50 34 C48 32 51 30 53 32 L78 44 C81 48 79 54 74 52 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M126 52 L150 34 C152 32 149 30 147 32 L122 44 C119 48 121 54 126 52 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <!-- Head, looking down at the book. -->
+    <ellipse cx="100" cy="62" rx="27" ry="24" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <ellipse cx="89" cy="62" rx="4.4" ry="5.2" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <ellipse cx="111" cy="62" rx="4.4" ry="5.2" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <circle cx="89.5" cy="63" r="2.1" fill="#1E1A16"/>
+    <circle cx="111.5" cy="63" r="2.1" fill="#1E1A16"/>
+    <path d="M95 72 C97 74 103 74 105 72" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
+    <path d="M92 79 C96 83 104 83 108 79" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <!-- Arms reaching to the open book. -->
+    <path d="M78 112 C66 108 58 104 52 100 M122 112 C134 108 142 104 148 100" fill="none" stroke="#7A9A6E" stroke-width="7"/>
+    <path d="M78 112 C66 108 58 104 52 100 M122 112 C134 108 142 104 148 100" fill="none" stroke="#1E1A16" stroke-width="1.6"/>
+    <!-- Open blank book. -->
+    <path d="M100 104 C86 96 66 94 50 99 L50 132 C66 127 86 129 100 137 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2.2"/>
+    <path d="M100 104 C114 96 134 94 150 99 L150 132 C134 127 114 129 100 137 Z" fill="#E8D5A3" stroke="#1E1A16" stroke-width="2.2"/>
+    <path d="M100 104 L100 137" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <path d="M58 108 C70 105 84 106 94 111 M58 122 C70 119 84 120 94 125 M106 111 C116 106 130 105 142 108 M106 125 C116 120 130 119 142 122" fill="none" stroke="#A8C495" stroke-width="2"/>
+  </g>
+</svg>
