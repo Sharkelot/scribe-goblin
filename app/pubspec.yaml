@@ -1,7 +1,7 @@
 name: scribegoblin_flutter
 description: Local-first session recorder and notes for tabletop RPGs.
 publish_to: none
-version: 0.4.0+5
+version: 0.5.0-beta+6
 
 environment:
   sdk: ^3.14.2
