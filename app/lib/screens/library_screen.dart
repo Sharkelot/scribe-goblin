@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
 import '../main.dart';
+import '../widgets/goblin_art.dart';
 import 'session_detail_screen.dart';
 
 class LibraryScreen extends ConsumerStatefulWidget {
@@ -127,6 +128,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       ),
       body: Column(
         children: [
+          const ScreenHeader(
+            title: 'Your chronicles',
+            subtitle: 'Sessions, notes and recordings for your table.',
+            art: GoblinArtAssets.mascot,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: TextField(
@@ -152,8 +158,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 }
                 final sessions = snapshot.data!;
                 if (sessions.isEmpty) {
-                  return const Center(
-                    child: Text('No sessions yet. Create one to get started.'),
+                  return EmptyState(
+                    title: 'No sessions yet',
+                    message: 'Create a session to start recording and taking notes for your table.',
+                    action: FilledButton.icon(
+                      onPressed: _create,
+                      icon: const Icon(Icons.add),
+                      label: const Text('New session'),
+                    ),
                   );
                 }
                 return ListView.builder(

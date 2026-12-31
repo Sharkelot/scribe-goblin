@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 21+ dark: ink splash matching the dark theme; mascot centred. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#FF1E1A16" /></item>
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/launch_goblin" />
+    </item>
+</layer-list>

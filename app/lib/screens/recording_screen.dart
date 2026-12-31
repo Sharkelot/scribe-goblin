@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../main.dart';
 import '../core/services.dart';
 import '../store/store.dart';
+import '../widgets/goblin_art.dart';
 
 Future<bool> requiresUnlockAfterRecovery(
   RecorderController recorder,
@@ -140,9 +141,10 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.graphic_eq,
-                size: 72,
+              GoblinArt(
+                asset: recording ? GoblinArtAssets.d20 : GoblinArtAssets.mascot,
+                width: 96,
+                height: 96,
                 semanticLabel: 'Recording flow',
               ),
               const SizedBox(height: 16),

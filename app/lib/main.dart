@@ -19,6 +19,7 @@ import 'settings/settings_store.dart';
 import 'recording/recorder_controller.dart';
 import 'data_control/data_services.dart';
 import 'store/store.dart';
+import 'theme/app_theme.dart';
 
 final databaseProvider = Provider((ref) => AppDatabase());
 final settingsRevisionProvider = NotifierProvider<SettingsRevision, int>(
@@ -50,9 +51,7 @@ final recorderProvider = Provider<RecorderController>((ref) {
   ref.onDispose(() => unawaited(controller.dispose()));
   return controller;
 });
-final modelManagerProvider = Provider<ModelManager>(
-  (ref) => AppModelManager(),
-);
+final modelManagerProvider = Provider<ModelManager>((ref) => AppModelManager());
 final _glossaryProvider = FutureProvider<DndGlossary>(
   (ref) async => DndGlossary.fromJson(
     await rootBundle.loadString('assets/knowledge/dnd-glossary-v1.json'),
@@ -83,7 +82,10 @@ final purchaseGatewayProvider = Provider<PurchaseGateway>((ref) {
   return gateway;
 });
 final entitlementStoreProvider = Provider((ref) {
-  final store = EntitlementStore(const FlutterSecureStorage(), ref.watch(purchaseGatewayProvider));
+  final store = EntitlementStore(
+    const FlutterSecureStorage(),
+    ref.watch(purchaseGatewayProvider),
+  );
   ref.onDispose(() => unawaited(store.dispose()));
   return store;
 });
@@ -96,22 +98,9 @@ class ScribeGoblinApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Scribe Goblin',
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff4e6650)),
-      useMaterial3: true,
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
-      ),
-      iconButtonTheme: const IconButtonThemeData(
-        style: ButtonStyle(
-          minimumSize: WidgetStatePropertyAll(Size(48, 48)),
-          tapTargetSize: MaterialTapTargetSize.padded,
-        ),
-      ),
-    ),
+    theme: scribeGoblinLightTheme,
+    darkTheme: scribeGoblinDarkTheme,
+    themeMode: ThemeMode.system,
     home: const HomeShell(),
   );
 }

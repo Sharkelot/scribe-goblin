@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../core/services.dart';
 import '../main.dart';
+import '../widgets/goblin_art.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -45,6 +46,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                const ScreenHeader(
+                  title: 'Settings',
+                  subtitle: 'Engines, models and data — kept on this device by default.',
+                  art: GoblinArtAssets.quillScroll,
+                ),
+                const SizedBox(height: 16),
                 Text(
                   'Transcription engine',
                   style: Theme.of(context).textTheme.titleLarge,
