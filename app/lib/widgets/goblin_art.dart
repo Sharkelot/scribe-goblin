@@ -11,19 +11,25 @@ abstract final class GoblinArtAssets {
   static const String potion = 'assets/svg/potion.svg';
 }
 
-/// One SVG from the A2 pack, sized and labelled for screen readers.
+/// One SVG from the A2 pack. Decorative art is hidden from screen readers;
+/// meaningful art must provide a [semanticLabel].
 class GoblinArt extends StatelessWidget {
   const GoblinArt({
     super.key,
     required this.asset,
     this.width = 48,
     this.height = 48,
+    this.decorative = false,
     this.semanticLabel,
-  });
+  }) : assert(
+         decorative || semanticLabel != null,
+         'Provide a semanticLabel or set decorative: true',
+       );
 
   final String asset;
   final double width;
   final double height;
+  final bool decorative;
   final String? semanticLabel;
 
   @override
@@ -31,7 +37,8 @@ class GoblinArt extends StatelessWidget {
     asset,
     width: width,
     height: height,
-    semanticsLabel: semanticLabel ?? 'Scribe Goblin art',
+    semanticsLabel: decorative ? null : semanticLabel,
+    excludeFromSemantics: decorative,
   );
 }
 
@@ -58,7 +65,12 @@ class ScreenHeader extends StatelessWidget {
       color: scheme.primaryContainer,
       child: Row(
         children: [
-          GoblinArt(asset: art, width: 56, height: 56),
+          GoblinArt(
+            asset: art,
+            width: 56,
+            height: 56,
+            decorative: true,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -106,31 +118,50 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            GoblinArt(asset: art, width: 120, height: 120),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: scheme.onSurface,
-                fontWeight: FontWeight.bold,
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: constraints.hasBoundedHeight
+                ? constraints.maxHeight
+                : 0,
+          ),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GoblinArt(
+                    asset: art,
+                    width: 120,
+                    height: 120,
+                    decorative: true,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: scheme.onSurface,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                  if (action != null) ...[
+                    const SizedBox(height: 16),
+                    action!,
+                  ],
+                ],
               ),
             ),
-            const SizedBox(height: 8),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
-            ),
-            if (action != null) ...[const SizedBox(height: 16), action!],
-          ],
+          ),
         ),
       ),
     );

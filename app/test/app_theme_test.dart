@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:math' as math;
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scribegoblin_flutter/theme/app_theme.dart';
@@ -8,10 +10,7 @@ import 'package:scribegoblin_flutter/widgets/goblin_art.dart';
 double _luminance(Color c) {
   double f(double v) => v <= 0.03928
       ? v / 12.92
-      : ((v + 0.055) / 1.055) *
-            ((v + 0.055) / 1.055) *
-            ((v + 0.055) / 1.055) *
-            ((v + 0.055) / 1.055);
+      : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
   return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
 }
 
@@ -101,7 +100,7 @@ void main() {
                     GoblinArtAssets.d20,
                     GoblinArtAssets.quillScroll,
                   ])
-                    GoblinArt(asset: art),
+                    GoblinArt(asset: art, decorative: true),
                 ],
               ),
             ),
@@ -110,6 +109,75 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }
+    });
+
+    testWidgets('EmptyState scrolls in short viewports without overflow', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: scribeGoblinLightTheme,
+          home: Scaffold(
+            body: SizedBox(
+              height: 150,
+              width: 640,
+              child: EmptyState(
+                title: 'No sessions yet',
+                message: 'Create a session to get started.',
+                action: FilledButton(
+                  onPressed: () {},
+                  child: const Text('New session'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('No sessions yet'), findsOneWidget);
+    });
+
+    testWidgets('ScreenHeader art is decorative and excluded from semantics', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: scribeGoblinLightTheme,
+          home: const Scaffold(
+            body: ScreenHeader(
+              title: 'Your chronicles',
+              art: GoblinArtAssets.mascot,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Scribe Goblin art'), findsNothing);
+      expect(find.bySemanticsLabel('Your chronicles'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      handle.dispose();
+    });
+
+    testWidgets('labelled GoblinArt keeps its semantics label', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: GoblinArt(
+              asset: GoblinArtAssets.d20,
+              semanticLabel: 'Recording flow',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Recording flow'), findsOneWidget);
+      expect(find.byType(SvgPicture), findsOneWidget);
+      handle.dispose();
     });
 
     test('launcher icon config points at rendered A2 art', () {

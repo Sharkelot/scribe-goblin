@@ -40,7 +40,7 @@ ColorScheme _lightScheme() => const ColorScheme(
   error: Color(0xFFB3261E),
   onError: Colors.white,
   surface: ScribeGoblinColors.lightSurface,
-  onSurface: ScribeGoblinColors.lightOnSurface, // ~15:1
+  onSurface: ScribeGoblinColors.lightOnSurface, // 16.44:1
   surfaceContainerHighest: Color(0xFFE7DFC8),
   onSurfaceVariant: Color(0xFF4A4238), // 9.38:1 on lightSurface
   outline: Color(0xFF6E6A5E),
@@ -51,7 +51,7 @@ ColorScheme _lightScheme() => const ColorScheme(
 
 ColorScheme _darkScheme() => const ColorScheme(
   brightness: Brightness.dark,
-  primary: ScribeGoblinColors.greenLight, // ink text: 9.05:1
+  primary: ScribeGoblinColors.greenLight, // onPrimary text: 7.82:1
   onPrimary: Color(0xFF1E2A1E), // 7.82:1
   primaryContainer: ScribeGoblinColors.greenDeep,
   onPrimaryContainer: Color(0xFFE8EDE6), // 5.30:1
