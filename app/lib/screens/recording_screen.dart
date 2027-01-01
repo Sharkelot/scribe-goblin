@@ -172,6 +172,12 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
     super.dispose();
   }
 
+  // The parent Scaffold shrinks this page for the keyboard (nested pages never see
+  // viewInsets), so short available height means the keyboard is up: drop the art
+  // so the name field and Start recording stay visible.
+  static bool compact(BoxConstraints c) =>
+      c.hasBoundedHeight && c.maxHeight < 440;
+
   @override
   Widget build(BuildContext context) {
     final elapsed = _elapsed;
@@ -186,88 +192,90 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                   ? constraints.maxHeight
                   : 0,
             ),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    GoblinArt(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: GoblinArt(
                       asset: recording
                           ? GoblinArtAssets.d20
                           : GoblinArtAssets.mascot,
-                      width: 144,
-                      height: recording ? 144 : 192,
+                      width: recording ? 112 : (compact(constraints) ? 0 : 120),
+                      height: recording
+                          ? 112
+                          : (compact(constraints) ? 0 : 160),
                       semanticLabel: 'Recording flow',
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      recording
-                          ? paused
-                                ? 'Recording paused'
-                                : 'Recording in progress'
-                          : 'Start a session',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    if (recording && elapsed != null) ...[
-                      const SizedBox(height: 8),
-                      Semantics(
-                        label: 'Elapsed recording time',
-                        excludeSemantics: true,
-                        child: Text(
-                          formatElapsed(elapsed),
-                          style: Theme.of(context).textTheme.displayMedium
-                              ?.copyWith(
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    if (!recording)
-                      TextField(
-                        controller: title,
-                        decoration: const InputDecoration(
-                          labelText: 'Session name',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                    const SizedBox(height: 16),
-                    if (!recording)
-                      FilledButton.icon(
-                        onPressed: _start,
-                        icon: const Icon(Icons.mic),
-                        label: const Text('Start recording'),
-                      ),
-                    if (recording)
-                      Wrap(
-                        spacing: 12,
-                        children: [
-                          OutlinedButton.icon(
-                            onPressed: busy ? null : _togglePause,
-                            icon: Icon(
-                              paused ? Icons.play_arrow : Icons.pause,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    recording
+                        ? paused
+                              ? 'Recording paused'
+                              : 'Recording in progress'
+                        : 'Start a session',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  if (recording && elapsed != null) ...[
+                    const SizedBox(height: 8),
+                    Semantics(
+                      label: 'Elapsed recording time',
+                      excludeSemantics: true,
+                      child: Text(
+                        formatElapsed(elapsed),
+                        style: Theme.of(context).textTheme.displayMedium
+                            ?.copyWith(
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
-                            label: Text(paused ? 'Resume' : 'Pause'),
-                          ),
-                          FilledButton.icon(
-                            onPressed: busy ? null : _stop,
-                            icon: const Icon(Icons.stop),
-                            label: Text(busy ? 'Saving…' : 'Stop recording'),
-                          ),
-                        ],
                       ),
-                    if (!recording && sessionId != null)
-                      const Padding(
-                        padding: EdgeInsets.only(top: 16),
-                        child: Text(
-                          'Recording saved. Audio segments are in the library.',
-                        ),
-                      ),
+                    ),
                   ],
-                ),
+                  const SizedBox(height: 16),
+                  if (!recording)
+                    TextField(
+                      controller: title,
+                      autofocus: false,
+                      decoration: const InputDecoration(
+                        labelText: 'Session name',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  if (!recording)
+                    FilledButton.icon(
+                      onPressed: _start,
+                      icon: const Icon(Icons.mic),
+                      label: const Text('Start recording'),
+                    ),
+                  if (recording)
+                    Wrap(
+                      spacing: 12,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: busy ? null : _togglePause,
+                          icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+                          label: Text(paused ? 'Resume' : 'Pause'),
+                        ),
+                        FilledButton.icon(
+                          onPressed: busy ? null : _stop,
+                          icon: const Icon(Icons.stop),
+                          label: Text(busy ? 'Saving…' : 'Stop recording'),
+                        ),
+                      ],
+                    ),
+                  if (!recording && sessionId != null)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 16),
+                      child: Text(
+                        'Recording saved. Audio segments are in the library.',
+                      ),
+                    ),
+                ],
               ),
             ),
           ),

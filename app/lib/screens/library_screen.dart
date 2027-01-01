@@ -4,7 +4,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/database.dart';
 import '../main.dart';
 import '../widgets/goblin_art.dart';
+import 'recording_screen.dart';
 import 'session_detail_screen.dart';
+
+String _formatDate(int millisecondsSinceEpoch) {
+  final d = DateTime.fromMillisecondsSinceEpoch(
+    millisecondsSinceEpoch,
+  ).toLocal();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${d.year.toString().padLeft(4, '0')}-${two(d.month)}-${two(d.day)} ${two(d.hour)}:${two(d.minute)}';
+}
+
+String sessionSubtitle(Session s) {
+  final date = _formatDate(s.createdAt);
+  return s.durationMs == 0
+      ? '${s.status} • $date'
+      : '${s.status} • $date • ${formatElapsed(Duration(milliseconds: s.durationMs))}';
+}
 
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
@@ -102,6 +118,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final database = ref.watch(databaseProvider);
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Scribe Goblin'),
@@ -161,18 +178,34 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   return const EmptyState(
                     title: 'No sessions yet',
                     message: 'Tap New session to start recording and taking notes for your table.',
+                    alignTop: true,
                   );
                 }
-                return ListView.builder(
+                return ListView.separated(
+                  padding: const EdgeInsets.only(bottom: 88),
                   itemCount: sessions.length,
+                  separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (context, index) {
                     final session = sessions[index];
                     return ListTile(
                       minVerticalPadding: 12,
-                      title: Text(session.title),
-                      subtitle: Text(
-                        '${session.status} • ${DateTime.fromMillisecondsSinceEpoch(session.createdAt).toLocal()}',
+                      leading: Container(
+                        width: 40,
+                        height: 40,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: scheme.secondaryContainer,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const GoblinArt(
+                          asset: GoblinArtAssets.d20,
+                          width: 32,
+                          height: 32,
+                          decorative: true,
+                        ),
                       ),
+                      title: Text(session.title),
+                      subtitle: Text(sessionSubtitle(session)),
                       onTap: () => _open(session.id),
                       trailing: PopupMenuButton<String>(
                         tooltip: 'Session actions',

@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scribegoblin_flutter/data/database.dart';
+import 'package:scribegoblin_flutter/screens/library_screen.dart';
 import 'package:scribegoblin_flutter/theme/app_theme.dart';
 import 'package:scribegoblin_flutter/widgets/goblin_art.dart';
 
@@ -155,6 +157,77 @@ void main() {
       expect(find.byType(FilledButton), findsNothing);
       expect(find.text('New session'), findsNothing);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('alignTop EmptyState puts the title near the top', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(411, 731);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: EmptyState(
+              title: 'No sessions yet',
+              message: 'Tap New session to get started.',
+              alignTop: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(find.text('No sessions yet')).dy,
+        lessThan(400),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('ScreenHeader with null title renders only the subtitle', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: scribeGoblinLightTheme,
+          home: const Scaffold(
+            body: ScreenHeader(subtitle: 'x', art: GoblinArtAssets.quillScroll),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(Text), findsOneWidget);
+      expect(find.text('x'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('sessionSubtitle includes formatted date and duration', () {
+      final session = Session(
+        id: 1,
+        title: 'Chronicle E2E',
+        createdAt: DateTime(2026, 12, 31, 9, 5).millisecondsSinceEpoch,
+        durationMs: 65000,
+        status: 'RECORDED',
+        participants: '',
+        notesMarkdown: '',
+      );
+      final subtitle = sessionSubtitle(session);
+      expect(subtitle, contains('RECORDED'));
+      expect(subtitle, contains('2026-12-31 09:05'));
+      expect(subtitle, contains('01:05'));
+    });
+
+    test('sessionSubtitle omits duration when zero', () {
+      final session = Session(
+        id: 2,
+        title: 'No duration',
+        createdAt: DateTime(2026, 12, 31, 9, 5).millisecondsSinceEpoch,
+        durationMs: 0,
+        status: 'RECORDED',
+        participants: '',
+        notesMarkdown: '',
+      );
+      expect(sessionSubtitle(session), isNot(contains('00:00')));
     });
 
     testWidgets('ScreenHeader art is decorative and excluded from semantics', (

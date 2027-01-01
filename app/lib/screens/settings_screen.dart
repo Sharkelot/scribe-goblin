@@ -47,7 +47,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               padding: const EdgeInsets.all(16),
               children: [
                 const ScreenHeader(
-                  title: 'Settings',
                   subtitle: 'Engines, models and data — kept on this device by default.',
                   art: GoblinArtAssets.quillScroll,
                 ),
