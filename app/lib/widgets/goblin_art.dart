@@ -97,10 +97,12 @@ class ScreenHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // Dark banner: the quill/scroll PNG is light parchment on transparent,
+    // so a light primaryContainer washes it out in both themes.
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      color: scheme.primaryContainer,
+      color: scheme.primary,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -120,7 +122,7 @@ class ScreenHeader extends StatelessWidget {
                   Text(
                     title!,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: scheme.onPrimaryContainer,
+                      color: scheme.onPrimary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -130,7 +132,7 @@ class ScreenHeader extends StatelessWidget {
                     style: (title == null
                             ? Theme.of(context).textTheme.bodyLarge
                             : Theme.of(context).textTheme.bodyMedium)
-                        ?.copyWith(color: scheme.onPrimaryContainer),
+                        ?.copyWith(color: scheme.onPrimary),
                   ),
               ],
             ),

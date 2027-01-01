@@ -54,11 +54,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Downloading… 5.2 MB'), findsOneWidget);
     final progress = tester.widget<LinearProgressIndicator>(
-      find.byType(LinearProgressIndicator),
+      find.byType(LinearProgressIndicator).first,
     );
     expect(progress.value, 0.5);
     final button = tester.widget<OutlinedButton>(
-      find.widgetWithText(OutlinedButton, 'Download'),
+      find.widgetWithText(OutlinedButton, 'Download').first,
     );
     expect(button.onPressed, isNull);
   });
@@ -78,7 +78,7 @@ void main() {
       await tester.pumpAndSettle();
     }
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Download'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Download').first);
     await tester.pumpAndSettle();
     expect(find.text('Whisper model downloaded'), findsOneWidget);
     expect(find.text('Ready ✓'), findsWidgets);
@@ -104,12 +104,35 @@ void main() {
       await tester.pumpAndSettle();
     }
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Download'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Download').first);
     await tester.pump();
     expect(find.textContaining('Downloading…'), findsOneWidget);
     // Notes row is still Ready (FakeModelManager initial state), not Downloading.
     expect(find.text('Downloading'), findsNothing);
     gate.complete();
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('notes model shows Download and progress in every state', (tester) async {
+    final manager = FakeModelManager()
+      ..setState(const ModelState(ModelStatus.failed, error: 'SHA-256 mismatch'));
+    await _pumpSettings(tester, manager);
+    for (var i = 0; i < 4 && find.text('Qwen2.5-1.5B-Instruct-Q4_K_M').evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.pumpAndSettle();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Qwen2.5-1.5B-Instruct-Q4_K_M'), findsOneWidget);
+    expect(find.textContaining('Not ready — Failed'), findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, 'Download'), findsWidgets);
+    manager.setState(const ModelState(ModelStatus.downloading));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Downloading'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    manager.setState(const ModelState(ModelStatus.ready));
+    await tester.pumpAndSettle();
+    expect(find.text('Ready ✓'), findsWidgets);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
   });
 }

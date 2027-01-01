@@ -76,6 +76,8 @@ class FakeModelManager implements ModelManager {
     _whisperStates.add(state);
   }
 
+  void setState(ModelState state) => _publish(state);
+
   @override
   bool get modelFileExists => _modelFileExists;
   @override

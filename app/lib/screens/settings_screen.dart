@@ -244,6 +244,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   builder: (context, snapshot) {
                     final state = snapshot.data!;
                     final manager = ref.read(modelManagerProvider);
+                    final downloading =
+                        state.status == ModelStatus.downloading ||
+                        state.status == ModelStatus.checking;
                     final label = switch (state.status) {
                       ModelStatus.downloading => 'Downloading',
                       ModelStatus.checking => 'Checking model…',
@@ -256,8 +259,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       children: [
                         ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(label),
+                          title: const Text('Qwen2.5-1.5B-Instruct-Q4_K_M'),
+                          subtitle: Text(label),
+                          trailing: downloading
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : OutlinedButton(
+                                  onPressed: () => manager.download(
+                                    url: notesModelUrl,
+                                    sha256: notesModelSha256,
+                                  ),
+                                  child: const Text('Download'),
+                                ),
                         ),
+                        if (downloading)
+                          const Padding(
+                            padding: EdgeInsets.only(top: 8),
+                            child: LinearProgressIndicator(),
+                          ),
                         Wrap(
                           spacing: 8,
                           children: [
@@ -275,15 +297,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   sha256: notesModelSha256,
                                 ),
                                 child: const Text('Re-download'),
-                              ),
-                            if (state.status == ModelStatus.failed &&
-                                !manager.modelFileExists)
-                              FilledButton(
-                                onPressed: () => manager.download(
-                                  url: notesModelUrl,
-                                  sha256: notesModelSha256,
-                                ),
-                                child: const Text('Download'),
                               ),
                             if (state.status == ModelStatus.failed)
                               TextButton(

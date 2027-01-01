@@ -179,7 +179,15 @@ class AppModelManager implements ModelManager {
           'Model download returned HTTP ${response.statusCode}',
         );
       }
-      await response.stream.pipe(temporary.openWrite());
+      final sink = temporary.openWrite();
+      try {
+        await for (final chunk in response.stream) {
+          sink.add(chunk);
+          if (job == _job) _set(ModelStatus.downloading);
+        }
+      } finally {
+        await sink.close();
+      }
       if (job != _job) {
         if (await temporary.exists()) await temporary.delete();
         return;
