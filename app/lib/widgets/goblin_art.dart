@@ -1,18 +1,19 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-/// Assets from the A2 SVG art pack. All are hand-authored vector art
-/// (see `test/svg_assets_test.dart`).
+/// Primary art: generated raster PNGs (see `test/png_assets_test.dart`).
+/// SVG remains for the class-glyph set in `assets/svg/`.
 abstract final class GoblinArtAssets {
-  static const String mascot = 'assets/svg/goblin_mascot.svg';
-  static const String emptyGoblin = 'assets/svg/empty_goblin.svg';
-  static const String quillScroll = 'assets/svg/quill_scroll.svg';
-  static const String d20 = 'assets/svg/d20.svg';
+  static const String mascot = 'assets/png/goblin_mascot.png';
+  static const String emptyGoblin = 'assets/png/empty_goblin.png';
+  static const String quillScroll = 'assets/png/quill_scroll.png';
+  static const String d20 = 'assets/png/d20.png';
   static const String potion = 'assets/svg/potion.svg';
 }
 
-/// One SVG from the A2 pack. Decorative art is hidden from screen readers;
-/// meaningful art must provide a [semanticLabel].
+/// One art asset. Decorative art is hidden from screen readers;
+/// meaningful art must provide a [semanticLabel]. PNGs are drawn with
+/// [BoxFit.contain] so a portrait mascot never gets stretched.
 class GoblinArt extends StatelessWidget {
   const GoblinArt({
     super.key,
@@ -25,6 +26,43 @@ class GoblinArt extends StatelessWidget {
          decorative || semanticLabel != null,
          'Provide a semanticLabel or set decorative: true',
        );
+
+  final String asset;
+  final double width;
+  final double height;
+  final bool decorative;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    if (asset.toLowerCase().endsWith('.svg')) {
+      return _SvgArt(
+        asset: asset,
+        width: width,
+        height: height,
+        decorative: decorative,
+        semanticLabel: semanticLabel,
+      );
+    }
+    return Image.asset(
+      asset,
+      width: width,
+      height: height,
+      fit: BoxFit.contain,
+      semanticLabel: decorative ? null : semanticLabel,
+      excludeFromSemantics: decorative,
+    );
+  }
+}
+
+class _SvgArt extends StatelessWidget {
+  const _SvgArt({
+    required this.asset,
+    required this.width,
+    required this.height,
+    required this.decorative,
+    this.semanticLabel,
+  });
 
   final String asset;
   final double width;
@@ -133,8 +171,8 @@ class EmptyState extends StatelessWidget {
         children: [
           GoblinArt(
             asset: art,
-            width: 120,
-            height: 120,
+            width: 240,
+            height: 160,
             decorative: true,
           ),
           const SizedBox(height: 16),

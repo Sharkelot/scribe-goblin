@@ -5,15 +5,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const List<String> kSvgAssets = [
-  'assets/svg/goblin_mascot.svg',
   'assets/svg/goblin_head.svg',
   'assets/svg/goblin_icon_background.svg',
-  'assets/svg/d20.svg',
-  'assets/svg/quill_scroll.svg',
   'assets/svg/potion.svg',
   'assets/svg/shield.svg',
   'assets/svg/sword.svg',
-  'assets/svg/empty_goblin.svg',
   'assets/svg/glyph_rogue.svg',
   'assets/svg/glyph_warlock.svg',
   'assets/svg/glyph_bard.svg',

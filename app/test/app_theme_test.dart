@@ -268,7 +268,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Recording flow'), findsOneWidget);
-      expect(find.byType(SvgPicture), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
       handle.dispose();
     });
 
