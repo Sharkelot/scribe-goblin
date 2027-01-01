@@ -51,9 +51,27 @@ class ModelState {
   final String? error;
 }
 
+enum WhisperDownloadStatus { idle, downloading, ready, failed }
+
+class WhisperDownloadState {
+  const WhisperDownloadState({
+    this.status = WhisperDownloadStatus.idle,
+    this.downloadedBytes = 0,
+    this.totalBytes = 0,
+    this.error,
+  });
+
+  final WhisperDownloadStatus status;
+  final int downloadedBytes;
+  final int totalBytes;
+  final String? error;
+}
+
 abstract interface class ModelManager {
   Stream<ModelState> get states;
   ModelState get currentState;
+  Stream<WhisperDownloadState> get whisperStates;
+  WhisperDownloadState get currentWhisperState;
   bool get modelFileExists;
   bool get whisperModelFileExists;
   Future<String> get whisperPath;

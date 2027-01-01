@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
   <g stroke-linecap="round" stroke-linejoin="round">
     <!-- Shadow under the feet. -->
-    <ellipse cx="60" cy="150" rx="34" ry="7" fill="#1E1A16" opacity="0.22"/>
-    <!-- Legs (ink underlay, then skin) and big bare feet. -->
-    <path d="M47 116 L45 142 M73 116 L75 142" fill="none" stroke="#1E1A16" stroke-width="11"/>
-    <path d="M47 116 L45 142 M73 116 L75 142" fill="none" stroke="#7A9A6E" stroke-width="8.5"/>
-    <ellipse cx="42" cy="147" rx="11" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
-    <ellipse cx="78" cy="147" rx="11" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
-    <path d="M36 145.5 C38 144.5 40 144.5 41.5 145.5 M50 145.5 C51.5 144.5 53.5 144.5 55 145.5 M67 145.5 C68.5 144.5 70.5 144.5 72 145.5 M81 145.5 C82.5 144.5 84.5 144.5 86 145.5" fill="none" stroke="#1E1A16" stroke-width="1.4"/>
-    <!-- Tunic torso. -->
-    <path d="M38 76 C38 68 48 64 60 64 C72 64 82 68 82 76 L79 116 C79 121 41 121 41 116 Z" fill="#4E6650" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M50 67 C54 71 66 71 70 67" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <ellipse cx="60" cy="151" rx="34" ry="6" fill="#1E1A16" opacity="0.22"/>
+    <!-- Legs: ink underlay, then skin, apart so both read as legs. -->
+    <path d="M47 118 L44 144 M73 118 L76 144" fill="none" stroke="#1E1A16" stroke-width="11.5"/>
+    <path d="M47 118 L44 144 M73 118 L76 144" fill="none" stroke="#7A9A6E" stroke-width="9"/>
+    <ellipse cx="41" cy="148" rx="11.5" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
+    <ellipse cx="79" cy="148" rx="11.5" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
+    <path d="M34 146.5 C36 145.5 38 145.5 39.5 146.5 M48 146.5 C49.5 145.5 51.5 145.5 53 146.5 M70 146.5 C71.5 145.5 73.5 145.5 75 146.5 M84 146.5 C85.5 145.5 87.5 145.5 89 146.5" fill="none" stroke="#1E1A16" stroke-width="1.4"/>
+    <!-- Tunic torso: shoulders to belt, wide enough to read as a body. -->
+    <path d="M38 78 C38 71 48 68 60 68 C72 68 82 71 82 78 L79 118 C79 122 41 122 41 118 Z" fill="#4E6650" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M51 71 C55 75 65 75 69 71" fill="none" stroke="#1E1A16" stroke-width="2"/>
     <!-- Gold belt and buckle. -->
-    <path d="M41.5 111 L78.5 111 L78.8 119.5 L41.2 119.5 Z" fill="#C9A227" stroke="#1E1A16" stroke-width="2.2"/>
-    <rect x="55" y="111" width="10" height="8.5" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.8"/>
-    <!-- Left arm down to a small scroll; right arm raised with a quill. -->
-    <path d="M39 80 C32 93 30 101 31 106 M81 80 C87 71 92 61 96 52" fill="none" stroke="#1E1A16" stroke-width="10.5"/>
-    <path d="M39 80 C32 93 30 101 31 106 M81 80 C87 71 92 61 96 52" fill="none" stroke="#7A9A6E" stroke-width="8"/>
+    <path d="M41.5 112 L78.5 112 L78.8 120.5 L41.2 120.5 Z" fill="#C9A227" stroke="#1E1A16" stroke-width="2.2"/>
+    <rect x="55" y="112" width="10" height="8.5" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.8"/>
+    <!-- Arms at the sides: left down to a scroll, right raised with a quill. -->
+    <path d="M40 80 C32 92 28 100 27 107 M80 80 C86 70 90 60 92 50" fill="none" stroke="#1E1A16" stroke-width="10.5"/>
+    <path d="M40 80 C32 92 28 100 27 107 M80 80 C86 70 90 60 92 50" fill="none" stroke="#7A9A6E" stroke-width="8"/>
     <!-- Small scroll in the left hand. -->
-    <rect x="13" y="99" width="29" height="14" rx="7" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2.2"/>
-    <ellipse cx="15.5" cy="106" rx="2.6" ry="6.4" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.6"/>
-    <ellipse cx="39.5" cy="106" rx="2.6" ry="6.4" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.6"/>
-    <path d="M20 103 L35 103 M20 109 L33 109" fill="none" stroke="#1E1A16" stroke-width="1.3"/>
-    <!-- Quill raised in the right hand: nib at the hand, vane up beside the ear. -->
-    <path d="M95 51 C100 42 105 32 111 22 C113 19 110 17 108 19 C102 27 96 39 92 48 C91 51 93 54 95 51 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2"/>
-    <path d="M95 51 L109 20" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
-    <path d="M99 43 L102.5 45 M102 36 L105.5 38 M105 29 L108.5 31" fill="none" stroke="#1E1A16" stroke-width="1.2"/>
+    <rect x="8" y="100" width="30" height="14" rx="7" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2.2"/>
+    <ellipse cx="10.5" cy="107" rx="2.6" ry="6.4" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.6"/>
+    <ellipse cx="35.5" cy="107" rx="2.6" ry="6.4" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.6"/>
+    <path d="M15 104 L30 104 M15 110 L28 110" fill="none" stroke="#1E1A16" stroke-width="1.3"/>
+    <!-- Quill raised in the right hand: nib at the hand, vane up. Drawn before ears/head. -->
+    <path d="M92 50 C97 41 102 30 108 18 C110 14 107 12 105 15 C99 24 94 37 90 47 C89 50 91 52 92 50 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2"/>
+    <path d="M92 50 L106 16" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
+    <path d="M96 42 L99.5 44 M99 35 L102.5 37 M102 28 L105.5 30" fill="none" stroke="#1E1A16" stroke-width="1.2"/>
     <!-- Hands over the items. -->
-    <circle cx="31" cy="106" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
-    <circle cx="96" cy="52" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
+    <circle cx="27" cy="107" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
+    <circle cx="92" cy="50" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
     <!-- Ears. -->
-    <path d="M36 44 C28 34 22 24 18 15 C17 12 20 11 22 12 C31 17 42 26 48 36 C50 41 44 47 36 44 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M38 40 C32 32 27 24 24 17 C23 15 25 14 27 15 C34 20 42 27 46 35 C48 39 44 43 38 40 Z" fill="#A8C495"/>
-    <path d="M84 44 C92 34 98 24 102 15 C103 12 100 11 98 12 C89 17 78 26 72 36 C70 41 76 47 84 44 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M82 40 C88 32 93 24 96 17 C97 15 95 14 93 15 C86 20 78 27 74 35 C72 39 76 43 82 40 Z" fill="#A8C495"/>
+    <path d="M40 38 C32 28 25 19 19 12 C18 9 21 8 23 9 C32 15 42 24 47 33 C49 38 44 43 40 38 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M42 34 C36 26 30 18 26 12 C25 10 27 9 29 10 C36 15 43 22 46 30 C48 34 44 38 42 34 Z" fill="#A8C495"/>
+    <path d="M80 38 C88 28 95 19 101 12 C102 9 99 8 97 9 C88 15 78 24 73 33 C71 38 76 43 80 38 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M78 34 C84 26 90 18 94 12 C95 10 93 9 91 10 C84 15 77 22 74 30 C72 34 76 38 78 34 Z" fill="#A8C495"/>
     <!-- Head, drawn over ear bases and shoulders. -->
-    <ellipse cx="60" cy="45" rx="27" ry="29" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M54 18 C56 15 64 15 66 18" fill="none" stroke="#1E1A16" stroke-width="2"/>
-    <ellipse cx="46" cy="48" rx="5" ry="6" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
-    <ellipse cx="74" cy="48" rx="5" ry="6" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
-    <circle cx="46.5" cy="49" r="2.4" fill="#1E1A16"/>
-    <circle cx="74.5" cy="49" r="2.4" fill="#1E1A16"/>
-    <circle cx="45.3" cy="46.3" r="1.1" fill="#F2E6C9"/>
-    <circle cx="73.3" cy="46.3" r="1.1" fill="#F2E6C9"/>
-    <path d="M39 41.5 Q46 38 52 41.5 M68 41.5 Q74 38 81 41.5" fill="none" stroke="#1E1A16" stroke-width="2"/>
-    <path d="M58 55 C57.5 57 62.5 57 62 55" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
-    <path d="M41 63 C48 72 72 72 79 63 C72 67 48 67 41 63 Z" fill="#1E1A16"/>
-    <path d="M57 64.5 L57 70.5 L63 70.5 L63 64.5 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1"/>
+    <ellipse cx="60" cy="44" rx="23" ry="22" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M54 25 C56 22 64 22 66 25" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <ellipse cx="48" cy="46" rx="4.8" ry="5.6" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <ellipse cx="72" cy="46" rx="4.8" ry="5.6" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <circle cx="48.5" cy="47" r="2.3" fill="#1E1A16"/>
+    <circle cx="72.5" cy="47" r="2.3" fill="#1E1A16"/>
+    <circle cx="47.3" cy="44.5" r="1.1" fill="#F2E6C9"/>
+    <circle cx="71.3" cy="44.5" r="1.1" fill="#F2E6C9"/>
+    <path d="M41 40 Q48 36.5 54 40 M66 40 Q72 36.5 79 40" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <path d="M58 53 C57.5 55 62.5 55 62 53" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
+    <path d="M43 60 C49 68 71 68 77 60 C71 64 49 64 43 60 Z" fill="#1E1A16"/>
+    <path d="M57 61.5 L57 67 L63 67 L63 61.5 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1"/>
   </g>
 </svg>

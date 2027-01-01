@@ -32,6 +32,43 @@ class _PausedDownloadClient extends http.BaseClient {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('whisper download emits whisper progress without touching notes states',
+      () async {
+    final root = await Directory.systemTemp.createTemp('sg-whisper-states-');
+    addTearDown(() => root.delete(recursive: true));
+    const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(pathChannel, (_) async => root.path);
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(pathChannel, null),
+    );
+    final client = _PausedDownloadClient();
+    final manager = AppModelManager(client: client);
+    final notesStates = <ModelState>[];
+    final whisperStates = <WhisperDownloadState>[];
+    final sub1 = manager.states.listen(notesStates.add);
+    final sub2 = manager.whisperStates.listen(whisperStates.add);
+    final download = manager.downloadWhisper().catchError((_) {});
+    await client.started.future;
+    // Give the async _initialize a chance to settle; it must not emit notes states.
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(
+      notesStates.where((s) => s.status == ModelStatus.downloading),
+      isEmpty,
+    );
+    expect(
+      whisperStates.any(
+        (s) => s.status == WhisperDownloadStatus.downloading,
+      ),
+      isTrue,
+    );
+    await manager.cancelDownloadsAndWait();
+    await download;
+    await sub1.cancel();
+    await sub2.cancel();
+  });
+
   for (final whisper in [false, true]) {
     test(
       'wipe deletes private data when ${whisper ? 'Whisper' : 'notes'} transfer errors on close',

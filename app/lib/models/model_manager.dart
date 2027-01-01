@@ -27,14 +27,25 @@ class AppModelManager implements ModelManager {
   static const _stt = MethodChannel('sg_stt/methods');
   final http.Client _client;
   final _states = StreamController<ModelState>.broadcast();
+  final _whisperStates = StreamController<WhisperDownloadState>.broadcast();
   final _transfers = <Future<void>>{};
   ModelState _state = const ModelState(ModelStatus.failed);
+  WhisperDownloadState _whisperState = const WhisperDownloadState();
   int _job = 0;
 
   @override
   Stream<ModelState> get states => _states.stream;
   @override
   ModelState get currentState => _state;
+  @override
+  Stream<WhisperDownloadState> get whisperStates => _whisperStates.stream;
+  @override
+  WhisperDownloadState get currentWhisperState => _whisperState;
+
+  void _setWhisper(WhisperDownloadState state) {
+    _whisperState = state;
+    if (!_whisperStates.isClosed) _whisperStates.add(state);
+  }
   @override
   bool get modelFileExists => File(_notesPath).existsSync();
 
@@ -56,6 +67,13 @@ class AppModelManager implements ModelManager {
 
   Future<void> _initialize() async {
     _whisperPathCached = await whisperPath;
+    _setWhisper(
+      WhisperDownloadState(
+        status: whisperModelFileExists
+            ? WhisperDownloadStatus.ready
+            : WhisperDownloadStatus.idle,
+      ),
+    );
     final path = await notesPath;
     if (await File(path).exists()) await retry();
   }
@@ -71,9 +89,12 @@ class AppModelManager implements ModelManager {
   Future<void> downloadWhisper() => _runTransfer(_downloadWhisper);
 
   Future<void> _downloadWhisper() async {
-    if (whisperModelFileExists) return;
+    if (whisperModelFileExists) {
+      _setWhisper(const WhisperDownloadState(status: WhisperDownloadStatus.ready));
+      return;
+    }
     final job = ++_job;
-    _set(ModelStatus.downloading);
+    _setWhisper(const WhisperDownloadState(status: WhisperDownloadStatus.downloading));
     final path = await whisperPath;
     _whisperPathCached = path;
     final temporary = File('$path.part');
@@ -87,15 +108,49 @@ class AppModelManager implements ModelManager {
           'Whisper model download returned HTTP ${response.statusCode}',
         );
       }
-      await response.stream.pipe(temporary.openWrite());
+      final length = response.contentLength ?? 0;
+      final total = length > 0 ? length : 0;
+      var downloaded = 0;
+      final sink = temporary.openWrite();
+      try {
+        await for (final chunk in response.stream) {
+          sink.add(chunk);
+          downloaded += chunk.length;
+          if (job == _job) {
+            _setWhisper(
+              WhisperDownloadState(
+                status: WhisperDownloadStatus.downloading,
+                downloadedBytes: downloaded,
+                totalBytes: total,
+              ),
+            );
+          }
+        }
+      } finally {
+        await sink.close();
+      }
       if (job != _job) return;
       if ((await crypto.sha256.bind(temporary.openRead()).first).toString() !=
           whisperModelSha256) {
         throw const FormatException('Whisper model SHA-256 mismatch');
       }
       await temporary.rename(path);
+      _setWhisper(
+        WhisperDownloadState(
+          status: WhisperDownloadStatus.ready,
+          downloadedBytes: total > 0 ? total : downloaded,
+          totalBytes: total,
+        ),
+      );
     } catch (error) {
-      if (job == _job) _set(ModelStatus.failed, error: error.toString());
+      if (job == _job) {
+        _setWhisper(
+          WhisperDownloadState(
+            status: WhisperDownloadStatus.failed,
+            error: error.toString(),
+          ),
+        );
+      }
       rethrow;
     } finally {
       if (await temporary.exists()) await temporary.delete();

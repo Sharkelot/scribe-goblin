@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
   <g stroke-linecap="round" stroke-linejoin="round">
     <!-- Ground and shadow. -->
-    <ellipse cx="100" cy="148" rx="72" ry="7" fill="#1E1A16" opacity="0.22"/>
-    <path d="M14 148 H186" stroke="#1E1A16" stroke-width="2.5"/>
-    <!-- Cross-legged legs: ink underlay, then skin, feet poking out below/beside the book. -->
-    <path d="M80 118 C64 128 52 136 44 142 M120 118 C136 128 148 136 156 142 M84 124 C96 132 104 132 116 124" fill="none" stroke="#1E1A16" stroke-width="11"/>
-    <path d="M80 118 C64 128 52 136 44 142 M120 118 C136 128 148 136 156 142 M84 124 C96 132 104 132 116 124" fill="none" stroke="#7A9A6E" stroke-width="8.5"/>
-    <ellipse cx="40" cy="144" rx="11" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
-    <ellipse cx="160" cy="144" rx="11" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
-    <path d="M33 142.5 C35 141.5 37 141.5 38.5 142.5 M46 142.5 C47.5 141.5 49.5 141.5 51 142.5 M153 142.5 C154.5 141.5 156.5 141.5 158 142.5 M166 142.5 C167.5 141.5 169.5 141.5 171 142.5" fill="none" stroke="#1E1A16" stroke-width="1.4"/>
-    <!-- Tunic torso and belt, behind the book. -->
-    <path d="M79 76 C79 68 89 64 100 64 C111 64 121 68 121 76 L119 118 C119 122 81 122 81 118 Z" fill="#4E6650" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M82 92 L118 92 L118.5 99.5 L81.5 99.5 Z" fill="#C9A227" stroke="#1E1A16" stroke-width="2.2"/>
-    <rect x="94" y="92" width="12" height="7.5" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.8"/>
-    <!-- Arms down to the open book (ink underlay, then skin). -->
-    <path d="M81 80 C72 94 66 108 62 118 M119 80 C128 94 134 108 138 118" fill="none" stroke="#1E1A16" stroke-width="10"/>
-    <path d="M81 80 C72 94 66 108 62 118 M119 80 C128 94 134 108 138 118" fill="none" stroke="#7A9A6E" stroke-width="7.5"/>
-    <!-- Open blank book in the lap: no text lines on either page. -->
-    <path d="M100 108 C86 100 66 98 50 103 L50 140 C66 135 86 137 100 144 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2.4"/>
-    <path d="M100 108 C114 100 134 98 150 103 L150 140 C134 135 114 137 100 144 Z" fill="#E8D5A3" stroke="#1E1A16" stroke-width="2.4"/>
-    <path d="M100 108 L100 144" fill="none" stroke="#1E1A16" stroke-width="2.2"/>
+    <ellipse cx="100" cy="149" rx="68" ry="6" fill="#1E1A16" opacity="0.22"/>
+    <path d="M16 149 H184" stroke="#1E1A16" stroke-width="2.5"/>
+    <!-- Seated legs below the book: ink underlay, then skin, feet on the ground. -->
+    <path d="M84 130 C74 138 64 143 56 146 M116 130 C126 138 136 143 144 146" fill="none" stroke="#1E1A16" stroke-width="11"/>
+    <path d="M84 130 C74 138 64 143 56 146 M116 130 C126 138 136 143 144 146" fill="none" stroke="#7A9A6E" stroke-width="8.5"/>
+    <ellipse cx="52" cy="148" rx="11.5" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
+    <ellipse cx="148" cy="148" rx="11.5" ry="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.2"/>
+    <path d="M45 146.5 C47 145.5 49 145.5 50.5 146.5 M63 146.5 C64.5 145.5 66.5 145.5 68 146.5 M136 146.5 C137.5 145.5 139.5 145.5 141 146.5 M154 146.5 C155.5 145.5 157.5 145.5 159 146.5" fill="none" stroke="#1E1A16" stroke-width="1.4"/>
+    <!-- Seated tunic torso and belt, visible above the book. -->
+    <path d="M73 72 C73 65 84 61 100 61 C116 61 127 65 127 72 L124 100 C124 104 76 104 76 100 Z" fill="#4E6650" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M76 88 L124 88 L124.5 96 L75.5 96 Z" fill="#C9A227" stroke="#1E1A16" stroke-width="2.2"/>
+    <rect x="94" y="88" width="12" height="8" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.8"/>
+    <!-- Arms down onto the book edges. -->
+    <path d="M76 74 C66 86 60 98 58 110 M124 74 C134 86 140 98 142 110" fill="none" stroke="#1E1A16" stroke-width="10"/>
+    <path d="M76 74 C66 86 60 98 58 110 M124 74 C134 86 140 98 142 110" fill="none" stroke="#7A9A6E" stroke-width="7.5"/>
+    <!-- Open blank book in the lap, smaller so the character reads first. -->
+    <path d="M100 100 C88 94 72 92 58 96 L58 130 C72 126 88 128 100 134 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2.4"/>
+    <path d="M100 100 C112 94 128 92 142 96 L142 130 C128 126 112 128 100 134 Z" fill="#E8D5A3" stroke="#1E1A16" stroke-width="2.4"/>
+    <path d="M100 100 L100 134" fill="none" stroke="#1E1A16" stroke-width="2.2"/>
     <!-- Hands gripping the book edges. -->
-    <circle cx="60" cy="118" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
-    <circle cx="140" cy="118" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
+    <circle cx="58" cy="110" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
+    <circle cx="142" cy="110" r="5.5" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2"/>
     <!-- Ears. -->
-    <path d="M76 38 C66 30 57 24 51 20 C49 18 52 16 54 17 C63 21 73 28 79 36 C81 41 80 44 76 38 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M78 35 C71 29 65 24 61 20 C60 19 62 18 64 19 C70 22 76 27 80 33 C82 37 80 40 78 35 Z" fill="#A8C495"/>
-    <path d="M124 38 C134 30 143 24 149 20 C151 18 148 16 146 17 C137 21 127 28 121 36 C119 41 120 44 124 38 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M122 35 C129 29 135 24 139 20 C140 19 138 18 136 19 C130 22 124 27 120 33 C118 37 120 40 122 35 Z" fill="#A8C495"/>
+    <path d="M80 32 C70 24 61 17 55 12 C53 10 56 8 58 9 C67 14 77 21 83 29 C85 34 84 38 80 32 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M82 29 C75 23 69 18 65 13 C64 12 66 11 68 12 C74 16 80 21 84 27 C86 31 84 34 82 29 Z" fill="#A8C495"/>
+    <path d="M120 32 C130 24 139 17 145 12 C147 10 144 8 142 9 C133 14 123 21 117 29 C115 34 116 38 120 32 Z" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M118 29 C125 23 131 18 135 13 C136 12 134 11 132 12 C126 16 120 21 116 27 C114 31 116 34 118 29 Z" fill="#A8C495"/>
     <!-- Head, looking down at the book: low eyes, puzzled brows, small wavy mouth. -->
-    <ellipse cx="100" cy="46" rx="26" ry="25" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
-    <path d="M94 23 C96 20 104 20 106 23" fill="none" stroke="#1E1A16" stroke-width="2"/>
-    <ellipse cx="89" cy="50" rx="4.8" ry="5.8" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
-    <ellipse cx="111" cy="50" rx="4.8" ry="5.8" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
-    <circle cx="89.5" cy="53" r="2.3" fill="#1E1A16"/>
-    <circle cx="111.5" cy="53" r="2.3" fill="#1E1A16"/>
-    <circle cx="88.3" cy="49.3" r="1.1" fill="#F2E6C9"/>
-    <circle cx="110.3" cy="49.3" r="1.1" fill="#F2E6C9"/>
-    <path d="M82 43 Q89 39.5 95 43 M105 44.5 Q111 42.5 117 45" fill="none" stroke="#1E1A16" stroke-width="2"/>
-    <path d="M97 58 C98.5 56.5 101.5 56.5 103 58" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
-    <path d="M93 64 C95 66 97 64 99 65 C101 66 103 64 105 65 C107 66 109 64 111 63.5" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <ellipse cx="100" cy="38" rx="24" ry="21" fill="#7A9A6E" stroke="#1E1A16" stroke-width="2.5"/>
+    <path d="M94 20 C96 17 104 17 106 20" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <ellipse cx="90" cy="41" rx="4.6" ry="5.4" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <ellipse cx="110" cy="41" rx="4.6" ry="5.4" fill="#C9A227" stroke="#1E1A16" stroke-width="1.8"/>
+    <circle cx="90.5" cy="44" r="2.2" fill="#1E1A16"/>
+    <circle cx="110.5" cy="44" r="2.2" fill="#1E1A16"/>
+    <circle cx="89.3" cy="40.5" r="1.1" fill="#F2E6C9"/>
+    <circle cx="109.3" cy="40.5" r="1.1" fill="#F2E6C9"/>
+    <path d="M83 36 Q90 32.5 96 36 M104 36.5 Q110 34.5 117 37" fill="none" stroke="#1E1A16" stroke-width="2"/>
+    <path d="M97 49 C98.5 47.5 101.5 47.5 103 49" fill="none" stroke="#1E1A16" stroke-width="1.8"/>
+    <path d="M94 54 C96 56 98 54 100 55 C102 56 104 54 106 55 C108 56 110 54 112 53.5" fill="none" stroke="#1E1A16" stroke-width="2"/>
   </g>
 </svg>

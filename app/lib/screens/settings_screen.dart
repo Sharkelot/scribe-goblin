@@ -159,25 +159,79 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   'Transcription model',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('whisper.cpp base.en-q8_0'),
-                  trailing: OutlinedButton(
-                    onPressed: () async {
-                      try {
-                        await ref.read(modelManagerProvider).downloadWhisper();
-                      } catch (error) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Model download failed: $error'),
-                            ),
-                          );
-                        }
-                      }
-                    },
-                    child: const Text('Download'),
-                  ),
+                StreamBuilder<WhisperDownloadState>(
+                  stream: ref.read(modelManagerProvider).whisperStates,
+                  initialData:
+                      ref.read(modelManagerProvider).currentWhisperState,
+                  builder: (context, snapshot) {
+                    final state = snapshot.data ?? const WhisperDownloadState();
+                    final manager = ref.read(modelManagerProvider);
+                    final downloading =
+                        state.status == WhisperDownloadStatus.downloading;
+                    final String label;
+                    if (downloading) {
+                      final mb = (state.downloadedBytes / 1e6).toStringAsFixed(1);
+                      label = state.downloadedBytes > 0
+                          ? 'Downloading… $mb MB'
+                          : 'Downloading…';
+                    } else if (state.status == WhisperDownloadStatus.ready ||
+                        manager.whisperModelFileExists) {
+                      label = 'Ready ✓';
+                    } else if (state.status == WhisperDownloadStatus.failed) {
+                      label = 'Failed: ${state.error ?? 'unknown error'}';
+                    } else {
+                      label = 'Not downloaded';
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text('whisper.cpp base.en-q8_0'),
+                          subtitle: Text(label),
+                          trailing: OutlinedButton(
+                            onPressed: downloading
+                                ? null
+                                : () async {
+                                    try {
+                                      await ref
+                                          .read(modelManagerProvider)
+                                          .downloadWhisper();
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                              const SnackBar(
+                                                content: Text(
+                                                  'Whisper model downloaded',
+                                                ),
+                                              ),
+                                            );
+                                      }
+                                    } catch (error) {
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                              SnackBar(
+                                                content: Text(
+                                                  'Model download failed: $error',
+                                                ),
+                                              ),
+                                            );
+                                      }
+                                    }
+                                  },
+                            child: const Text('Download'),
+                          ),
+                        ),
+                        if (downloading)
+                          LinearProgressIndicator(
+                            value: state.totalBytes > 0
+                                ? state.downloadedBytes / state.totalBytes
+                                : null,
+                          ),
+                      ],
+                    );
+                  },
                 ),
                 const Divider(height: 32),
                 Text(

@@ -50,8 +50,12 @@ class FakeNotesEngine implements NotesEngine {
 
 class FakeModelManager implements ModelManager {
   final _states = StreamController<ModelState>.broadcast();
+  final _whisperStates = StreamController<WhisperDownloadState>.broadcast();
   bool _modelFileExists = false;
   ModelState _state = const ModelState(ModelStatus.ready);
+  WhisperDownloadState _whisperState = const WhisperDownloadState();
+  bool whisperExists = false;
+  Future<void> Function()? whisperDownloadHook;
   @override
   Stream<ModelState> get states => Stream.multi((controller) {
     controller.add(_state);
@@ -60,15 +64,37 @@ class FakeModelManager implements ModelManager {
   @override
   ModelState get currentState => _state;
   @override
+  Stream<WhisperDownloadState> get whisperStates =>
+      Stream.multi((controller) {
+        controller.add(_whisperState);
+        controller.addStream(_whisperStates.stream);
+      });
+  @override
+  WhisperDownloadState get currentWhisperState => _whisperState;
+  void setWhisperState(WhisperDownloadState state) {
+    _whisperState = state;
+    _whisperStates.add(state);
+  }
+
+  @override
   bool get modelFileExists => _modelFileExists;
   @override
-  bool get whisperModelFileExists => false;
+  bool get whisperModelFileExists => whisperExists;
   @override
   Future<String> get whisperPath async => 'fake-whisper-model';
   @override
   Future<String> get notesPath async => 'fake-notes-model';
   @override
-  Future<void> downloadWhisper() async {}
+  Future<void> downloadWhisper() async {
+    if (whisperDownloadHook != null) {
+      await whisperDownloadHook!();
+      return;
+    }
+    whisperExists = true;
+    setWhisperState(
+      const WhisperDownloadState(status: WhisperDownloadStatus.ready),
+    );
+  }
 
   void _publish(ModelState state) {
     _state = state;
