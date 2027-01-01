@@ -12,6 +12,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      UPLOAD_CERT_SHA256: f634556112c9b0e7ad6a300f22d8ffbf28b9351f13b8c5cbcb74807a25826ed2
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
@@ -26,8 +28,9 @@ jobs:
       - name: Install Android native build tools
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "platforms;android-36" "ndk;29.0.13113456" "cmake;3.31.6"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "platforms;android-36" "build-tools;35.0.0" "ndk;29.0.13113456" "cmake;3.31.6"
       - name: Configure signing
+        id: signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -42,7 +45,13 @@ jobs:
           keyAlias=$ANDROID_KEY_ALIAS
           storeFile=upload-keystore.jks
           EOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
           else
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+              echo "::error::ANDROID_KEYSTORE_BASE64 secret is not set; refusing to publish debug-signed release artifacts for a tag."
+              exit 1
+            fi
+            echo "signed=false" >> "$GITHUB_OUTPUT"
             echo "::warning::ANDROID_KEYSTORE_BASE64 secret is not set; release build falls back to debug signing."
           fi
       - run: flutter pub get
@@ -51,6 +60,32 @@ jobs:
         working-directory: app
       - run: flutter build appbundle --release
         working-directory: app
+      - name: Verify release signer
+        if: startsWith(github.ref, 'refs/tags/v') || steps.signing.outputs.signed == 'true'
+        run: |
+          set -euo pipefail
+          apk_certs="$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/app/outputs/flutter-apk/app-release.apk)"
+          echo "$apk_certs"
+          apk_sha="$(printf '%s\n' "$apk_certs" | grep -m1 'Signer #1 certificate SHA-256 digest:' | sed 's/.*digest:[[:space:]]*//' | tr -d ':[[:space:]]' | tr '[:upper:]' '[:lower:]')"
+          if printf '%s\n' "$apk_certs" | grep -q 'CN=Android Debug'; then
+            echo "::error::APK is signed with the Android debug certificate."
+            exit 1
+          fi
+          if [ "$apk_sha" != "$UPLOAD_CERT_SHA256" ]; then
+            echo "::error::APK signer SHA-256 '$apk_sha' does not match upload certificate '$UPLOAD_CERT_SHA256'."
+            exit 1
+          fi
+          aab_certs="$(keytool -printcert -jarfile app/build/app/outputs/bundle/release/app-release.aab)"
+          echo "$aab_certs"
+          aab_sha="$(printf '%s\n' "$aab_certs" | grep -m1 'SHA256:' | sed 's/.*SHA256:[[:space:]]*//' | tr -d ':[[:space:]]' | tr '[:upper:]' '[:lower:]')"
+          if printf '%s\n' "$aab_certs" | grep -q 'CN=Android Debug'; then
+            echo "::error::AAB is signed with the Android debug certificate."
+            exit 1
+          fi
+          if [ "$aab_sha" != "$UPLOAD_CERT_SHA256" ]; then
+            echo "::error::AAB signer SHA-256 '$aab_sha' does not match upload certificate '$UPLOAD_CERT_SHA256'."
+            exit 1
+          fi
       - name: Collect release artifacts
         run: |
           mkdir -p dist

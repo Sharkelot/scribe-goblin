@@ -80,39 +80,45 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       setState(() => engine = value.first),
                 ),
                 const SizedBox(height: 12),
-                TextField(
-                  controller: endpoint,
-                  decoration: const InputDecoration(
-                    labelText: 'OpenAI-compatible base URL',
-                    border: OutlineInputBorder(),
+                if (engine == 'cloud' || transcriptionEngine == 'cloud') ...[
+                  TextField(
+                    controller: endpoint,
+                    decoration: const InputDecoration(
+                      labelText: 'OpenAI-compatible base URL',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: model,
-                  decoration: const InputDecoration(
-                    labelText: 'OpenAI-compatible model name',
-                    border: OutlineInputBorder(),
+                  const SizedBox(height: 12),
+                  if (engine == 'cloud') ...[
+                    TextField(
+                      controller: model,
+                      decoration: const InputDecoration(
+                        labelText: 'OpenAI-compatible model name',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  if (transcriptionEngine == 'cloud') ...[
+                    TextField(
+                      controller: transcriptionModel,
+                      decoration: const InputDecoration(
+                        labelText: 'Cloud transcription model name',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  TextField(
+                    controller: key,
+                    obscureText: true,
+                    decoration: const InputDecoration(
+                      labelText: 'API key (stored in secure storage)',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: transcriptionModel,
-                  decoration: const InputDecoration(
-                    labelText: 'Cloud transcription model name',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: key,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'API key (stored in secure storage)',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 8),
+                  const SizedBox(height: 8),
+                ],
                 FilledButton(
                   onPressed: () async {
                     await ref

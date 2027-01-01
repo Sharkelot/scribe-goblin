@@ -138,6 +138,25 @@ void main() {
       expect(find.text('No sessions yet'), findsOneWidget);
     });
 
+    testWidgets('EmptyState without action renders no FilledButton', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: EmptyState(
+              title: 'No sessions yet',
+              message: 'Tap New session to get started.',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.text('New session'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('ScreenHeader art is decorative and excluded from semantics', (
       tester,
     ) async {

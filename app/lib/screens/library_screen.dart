@@ -158,14 +158,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 }
                 final sessions = snapshot.data!;
                 if (sessions.isEmpty) {
-                  return EmptyState(
+                  return const EmptyState(
                     title: 'No sessions yet',
-                    message: 'Create a session to start recording and taking notes for your table.',
-                    action: FilledButton.icon(
-                      onPressed: _create,
-                      icon: const Icon(Icons.add),
-                      label: const Text('New session'),
-                    ),
+                    message: 'Tap New session to start recording and taking notes for your table.',
                   );
                 }
                 return ListView.builder(

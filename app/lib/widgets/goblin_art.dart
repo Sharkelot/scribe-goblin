@@ -64,11 +64,12 @@ class ScreenHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       color: scheme.primaryContainer,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           GoblinArt(
             asset: art,
-            width: 56,
-            height: 56,
+            width: 80,
+            height: 96,
             decorative: true,
           ),
           const SizedBox(width: 12),

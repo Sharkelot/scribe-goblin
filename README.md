@@ -8,14 +8,18 @@ Latest Android APK: https://github.com/Sharkelot/scribe-goblin/releases/latest
 
 Release assets are named `scribe-goblin-<tag>.apk`, plus a `.aab` and `SHA256SUMS.txt`. Betas are marked pre-release, so see https://github.com/Sharkelot/scribe-goblin/releases for all builds.
 
-Requires Android 9+ (API 28+). To install:
+Requires Android 9+ (API 28+).
+
+If you installed a debug or test build of Scribe Goblin before (for example from `flutter run` or a CI artifact), uninstall it first — Android refuses to update an app signed with a different key (INSTALL_FAILED_UPDATE_INCOMPATIBLE). Uninstalling removes that build's local data; export anything you need first.
+
+To install:
 
 1. Download the APK on your phone.
 2. Open the APK.
 3. When prompted, allow "Install unknown apps" for your browser or file manager (Settings → Apps → Special app access → Install unknown apps).
 4. Tap Install.
 
-To update, install the newer APK over the old one; the same signing key keeps your data. Optionally verify the download with `sha256sum -c SHA256SUMS.txt`.
+Future releases update in place: install the newer APK over the old one; the same signing key keeps your data. Optionally verify the download with `sha256sum -c SHA256SUMS.txt`.
 
 Google Play listing is not available yet; GitHub Releases is the official download for now.
 

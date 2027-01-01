@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="2.5" y="8" width="19" height="8.5" rx="2" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.5"/>
-    <ellipse cx="3.2" cy="12.2" rx="1.6" ry="4.2" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.3"/>
-    <ellipse cx="20.8" cy="12.2" rx="1.6" ry="4.2" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.3"/>
-    <path d="M7 11 L12 11 M7 13.5 L11 13.5 M14.5 11 L18.5 11" fill="none" stroke="#1E1A16" stroke-width="1"/>
-    <path d="M9.5 21 L19.5 3.5" fill="none" stroke="#1E1A16" stroke-width="1.6"/>
-    <path d="M19.5 3.5 C17 5 15.5 7.5 16 10.5 C16.4 13 19 14.5 20.8 13.2 C22.2 11.8 21.5 6.5 19.5 3.5 Z" fill="#F2E6C9" stroke="#1E1A16" stroke-width="1.3"/>
-    <path d="M17.8 6 L19.5 8.5 M18.6 8.2 L20.2 10.6" fill="none" stroke="#1E1A16" stroke-width="1"/>
+    <!-- Unrolled parchment sheet; both rolled ends fully visible. -->
+    <rect x="5" y="14" width="38" height="20" rx="2" fill="#F2E6C9" stroke="#1E1A16" stroke-width="2"/>
+    <ellipse cx="7" cy="24" rx="2.8" ry="10" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.8"/>
+    <ellipse cx="41" cy="24" rx="2.8" ry="10" fill="#E8D5A3" stroke="#1E1A16" stroke-width="1.8"/>
+    <!-- Three ink text lines; the quill nib touches the last one. -->
+    <path d="M12 19.5 L34 19.5 M12 24 L36 24 M12 28.5 L27 28.5" fill="none" stroke="#1E1A16" stroke-width="1.6"/>
+    <!-- Quill on top of the sheet: specified geometry, no translate needed (vane and
+         shaft stay left of / above the right roll, x <= 38 at y <= 14). -->
+    <path d='M37 7 C31 8 25 13 21 21 C20 24 19 27 19 29 C23 27 28 24 32 19 C36 14 38 10 37 7 Z' fill='#C9A227' stroke='#1E1A16' stroke-width='1.5' stroke-linejoin='round'/>
+    <path d='M35 9 C30 11 26 15 23 21 C27 18 31 14 35 9 Z' fill='#E8D5A3'/>
+    <path d='M30 12 L27 16 M33 13 L29 18 M26 17 L24 21' stroke='#1E1A16' stroke-width='1' stroke-linecap='round' fill='none'/>
+    <path d='M36 8 L17 33' stroke='#1E1A16' stroke-width='1.5' stroke-linecap='round'/>
+    <path d='M19 30 L15 35 L17 35.5 L20.5 31.5 Z' fill='#1E1A16'/>
   </g>
 </svg>

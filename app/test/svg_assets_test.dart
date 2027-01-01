@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const List<String> kSvgAssets = [
   'assets/svg/goblin_mascot.svg',
+  'assets/svg/goblin_head.svg',
   'assets/svg/goblin_icon_background.svg',
   'assets/svg/d20.svg',
   'assets/svg/quill_scroll.svg',
